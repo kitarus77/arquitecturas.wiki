@@ -81,17 +81,13 @@ Lo importante y la potencia de este tipo de sistema es que todo esto sucede sin 
 
 Depende de tu stack:
 
-* **Kafka**: estándar para pub/sub y event streaming.
+* **Kafka**: estándar para pub/sub y event streaming. [Kafka-SpringBoot](https://github.com/kitarus77/implementaciones/wiki/Kafka-%E2%80%90-SpringBoot)
 * **RabbitMQ**: colas más tradicionales, fácil de entender.
 * **Spring Cloud Stream**: abstrae Kafka/RabbitMQ, muy fácil de integrar en microservicios.
 * **Debezium**: captura cambios de DB y los publica como eventos (opcional).
 
 ### Resumen
 Event-Driven es un patrón donde los sistemas reaccionan a sucesos en lugar de llamarse directamente, lo que permite desacoplar componentes, escalar mejor y reaccionar en tiempo real a los cambios.
-
-### Implementación de ejemplo
-Si quieres un ejemplo de implementación con SpringBoot, puedes dirigirte a la Wiki de mis implementaciones haciendo click en el siguiente enlace
-<br> [Kafka - SpringBoot implementation](https://github.com/kitarus77/implementaciones/wiki/Kafka-%E2%80%90-SpringBoot)
 
 
 
