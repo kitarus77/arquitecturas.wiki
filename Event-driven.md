@@ -58,9 +58,38 @@ Lo importante y la potencia de este tipo de sistema es que todo esto sucede sin 
 | Escalabilidad | Limitada | Muy escalable |
 | Trazabilidad | Limitada | Fácil (event log) |
 
+# Detalle técnico
+## Conceptos clave
+* **Eventos de dominio**: hechos que ocurrieron y que otros sistemas podrían necesitar conocer (`PlayerAppliedTeam`, `LineupClosed`).
+
+* **Comandos vs Eventos**:
+
+    * **Comando **= “haz algo” (imperativo, enviado a un micro específico).
+    * **Evento **= “algo ha ocurrido” (informativo, broadcast a quien esté interesado).
+
+* **Event Sourcing** (opcional): guardar cada cambio como un evento.
+* **Pub/Sub**: patrón donde los productores publican eventos y los consumidores se suscriben sin conocer al productor.
+* **CQRS**: separar lectura y escritura, ideal cuando combinas REST con event-driven.
+
+## Patrones y buenas prácticas
+* **Idempotencia**: un evento puede llegar varias veces, los consumidores deben manejarlo sin efectos negativos.
+* **Filtrado por contexto**: un micro solo procesa los eventos que le interesan (p. ej., `teamId`).
+* **Eventos ricos en información**: enviar toda la info relevante para no hacer queries innecesarias a otro micro.
+* **Auditoría y trazabilidad**: guarda logs o usa un “event store” para debug y reproducir flujos.
+
+## Herramientas y tecnología
+
+Depende de tu stack:
+
+* **Kafka**: estándar para pub/sub y event streaming.
+* **RabbitMQ**: colas más tradicionales, fácil de entender.
+* **Spring Cloud Stream**: abstrae Kafka/RabbitMQ, muy fácil de integrar en microservicios.
+* **Debezium**: captura cambios de DB y los publica como eventos (opcional).
+
 ### Resumen
 Event-Driven es un patrón donde los sistemas reaccionan a sucesos en lugar de llamarse directamente, lo que permite desacoplar componentes, escalar mejor y reaccionar en tiempo real a los cambios.
 
+Si quieres un ejemplo de implementación con SpringBoot puedes dirigirte a la Wiki de mis implementaciones haciendo click en el siguiente enlace [Kafka - SpringBoot](https://github.com/kitarus77/implementaciones/wiki/Kafka-%E2%80%90-SpringBoot)
 
 
 
