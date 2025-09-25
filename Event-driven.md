@@ -17,8 +17,55 @@ Se basa en dos roles principales:
 2. Consumidor de eventos (Subscriber/Consumer) → Escucha y actúa cuando ocurre el evento.
 
 # ¿Cómo funciona?
+Ejemplo conceptual:
+1. Usuario se registra en la app.
+2. El servicio de usuarios publica un evento `UsuarioCreado`.
+3. Otros servicios reaccionan:
 
-# ¿Para qué sirve?
+    * Servicio email -> envía correo de bienvenida.
+    * Servicio analítica -> Registra nueva cuenta.
+    * Servicio recomendaciones-> actualiza sugerencias personalizadas.
+
+Lo importante y la potencia de este tipo de sistema es que todo esto sucede sin la necesidad de que el servicio de usuarios llame directamente a todos esos servicios, únicamente publica el evento y el resto de servicios reaccionan a ese evento en paralelo.
+
+# Principales ventajas
+1. Desacoplamiento de componentes
+
+    * Cada servicio emite y escucha eventos, pero no sabe absolutamente nada del resto de servicios.
+
+2. Escalabilidad y resiliencia
+
+    * Se pueden ir agregando consumidores sin necesidad de modificar el productor.
+    * Si un consumidor falla, no bloquea al productor.
+
+3. Facilita sistemas distribuidos
+
+    * Ideal para microservicios.
+    * Los eventos viajan mediante colas o brokers (Kafka, RabitMQ...).
+
+4. Reactividad
+
+    * Los sistemas reaccionan en tiempo real a lo que sucede.
+    * Ejemplo: actualizar dashboards al instante cuando cambia un dato.
+
+5. Auditoría y trazabilidad
+
+    * Los eventos pueden guardarse y reproducirse para reconstruir el estado del sistema (Event Sourcing).
+
+## Comparativa modelo tradicional
+| Característica | Sin eventos | Event-Driven |
+| -------------- | ----------- | ------------ |
+| Comunicación | Sincrónica, llamada directa | Asincrónica, basada en eventos |
+| Acoplamiento | Alto, conoce a otros servicios | Bajo, solo emite y escucha |
+| Escalabilidad | Limitada | Muy escalable |
+| Trazabilidad | Limitada | Fácil (event log) |
+
+### Resumen
+Event-Driven es un patrón donde los sistemas reaccionan a sucesos en lugar de llamarse directamente, lo que permite desacoplar componentes, escalar mejor y reaccionar en tiempo real a los cambios.
+
+# Event-Sourcing
+
+
 
 
 
