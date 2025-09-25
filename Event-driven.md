@@ -89,7 +89,9 @@ Depende de tu stack:
 ### Resumen
 Event-Driven es un patrón donde los sistemas reaccionan a sucesos en lugar de llamarse directamente, lo que permite desacoplar componentes, escalar mejor y reaccionar en tiempo real a los cambios.
 
-`Si quieres un ejemplo de implementación con SpringBoot puedes dirigirte a la Wiki de mis implementaciones haciendo click en el siguiente enlace`<br> [Kafka - SpringBoot implementation](https://github.com/kitarus77/implementaciones/wiki/Kafka-%E2%80%90-SpringBoot)
+### Implementación de ejemplo
+Si quieres un ejemplo de implementación con SpringBoot, puedes dirigirte a la Wiki de mis implementaciones haciendo click en el siguiente enlace
+<br> [Kafka - SpringBoot implementation](https://github.com/kitarus77/implementaciones/wiki/Kafka-%E2%80%90-SpringBoot)
 
 
 
