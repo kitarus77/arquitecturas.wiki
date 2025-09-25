@@ -1,5 +1,3 @@
-<img width="350" height="161" alt="image" src="https://github.com/user-attachments/assets/ac71dbaf-8d41-4263-a4d4-276702860fa9" />
-
 # ¿Qué es Event driven?
 Un sistema Event-Driven es aquel que reacciona a eventos.
 
@@ -62,8 +60,6 @@ Lo importante y la potencia de este tipo de sistema es que todo esto sucede sin 
 
 ### Resumen
 Event-Driven es un patrón donde los sistemas reaccionan a sucesos en lugar de llamarse directamente, lo que permite desacoplar componentes, escalar mejor y reaccionar en tiempo real a los cambios.
-
-# Event-Sourcing
 
 
 
