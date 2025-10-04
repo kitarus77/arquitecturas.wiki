@@ -22,7 +22,7 @@ DDD y Hexagonal se complementan:
 
 Imagina una cebolla (Onion Architecture), que es muy parecida a la hexagonal:
 
-<img width="1400" height="1008" alt="image" src="https://github.com/user-attachments/assets/bb9b4db6-b5fe-4ddd-8a79-63b1bdab3a2e" />
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/bb9b4db6-b5fe-4ddd-8a79-63b1bdab3a2e" />
 
 1. Dominio (el corazón):
 
@@ -41,3 +41,9 @@ Imagina una cebolla (Onion Architecture), que es muy parecida a la hexagonal:
 
    * Adaptadores para bases de datos, APIs externas, colas, etc.
    * Implementaciones concretas de interfaces que el dominio o la aplicación necesitan.
+
+## Analogía sencilla con un restaurante 🍽️
+
+* Dominio: las recetas y la cocina. Aquí está el conocimiento real del negocio.
+* Aplicación: el camarero que recibe tu pedido y se lo pasa a cocina. Orquesta, pero no cocina.
+* Infraestructura: el menú impreso, la caja registradora, la nevera y las ollas. Son necesarias, pero el restaurante podría cambiar de impresora o nevera y la receta sigue igual.
