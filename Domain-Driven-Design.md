@@ -131,3 +131,5 @@ class LineaPedido {
 }
 ```
 
+### Ejemplo práctico con Pedido
+He subido un ejemplo muy básico con un agregado llamado Pedido, lo podéis encontrar en el siguiente [enlace](https://github.com/kitarus77/arquitecturas/tree/ddd)
