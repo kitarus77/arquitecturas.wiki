@@ -1,5 +1,3 @@
-<img width="279" height="180" alt="image" src="https://github.com/user-attachments/assets/66a161ca-f5af-4a9d-86a1-ec2c825bfe99" />
-
 # ¿Qué es DDD?
 
 Domain-Driven Design (DDD) no es un framework ni un patrón como MVC o Hexagonal, sino una forma de pensar y estructurar software.
