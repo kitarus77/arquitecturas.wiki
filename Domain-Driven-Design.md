@@ -1,6 +1,6 @@
 # ¿Qué es DDD?
 
-Domain-Driven Design (DDD) no es un framework ni un patrón como MVC o Hexagonal, sino una forma de pensar y estructurar software.
+**Domain-Driven Design (DDD)** no es un framework ni un patrón como MVC o Hexagonal, sino una forma de pensar y estructurar software.
 Su idea central es que el dominio (la lógica de negocio) es lo más importante y debe guiar el diseño del sistema. En otras palabras:
 
 * No empiezas por las tablas de la base de datos ni por los controladores REST.
@@ -8,13 +8,13 @@ Su idea central es que el dominio (la lógica de negocio) es lo más importante 
 
 # Diferencias con Hexagonal y MVC
 
-* MVC: organiza el código en capas técnicas (vista, controlador, modelo). Sirve para apps simples, pero a medida que crece la lógica, el “modelo” se convierte en un cajón de sastre.
-* Hexagonal (Ports & Adapters): ya es más cercano a DDD, porque separa el núcleo (dominio + aplicación) de las infraestructuras (bases de datos, APIs externas, UI…).
+* **MVC** : organiza el código en capas técnicas (vista, controlador, modelo). Sirve para apps simples, pero a medida que crece la lógica, el “modelo” se convierte en un cajón de sastre.
+* **Hexagonal (Ports & Adapters)** : ya es más cercano a DDD, porque separa el núcleo (dominio + aplicación) de las infraestructuras (bases de datos, APIs externas, UI…).
 
-DDD y Hexagonal se complementan:
+DDD y Hexagonal **se complementan** :
 
-* Hexagonal define cómo separar (con puertos y adaptadores).
-* DDD define qué va dentro del dominio y cómo modelarlo.
+* **Hexagonal** define cómo separar (con puertos y adaptadores).
+* **DDD** define qué va dentro del dominio y cómo modelarlo.
 
 # Capas típicas en DDD
 
@@ -22,7 +22,7 @@ Imagina una cebolla (Onion Architecture), que es muy parecida a la hexagonal:
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/bb9b4db6-b5fe-4ddd-8a79-63b1bdab3a2e" />
 
-1. Dominio (el corazón):
+1. **Dominio (el corazón)** :
 
    * Entidades: objetos con identidad propia (ej: Pedido, Usuario).
    * Value Objects: objetos que representan conceptos sin identidad (ej: Email, Dinero).
@@ -30,12 +30,12 @@ Imagina una cebolla (Onion Architecture), que es muy parecida a la hexagonal:
    * Servicios de dominio: lógica que no encaja en una entidad concreta.
    * Eventos de dominio: cosas que suceden en el negocio (ej: PedidoCreado).
 
-2. Aplicación (orquestador):
+2. **Aplicación (orquestador)** :
 
    * Casos de uso del negocio (ej: CrearPedidoHandler, ProcesarPagoHandler).
    * No tiene lógica de negocio compleja, solo coordina el dominio.
 
-3. Infraestructura (afuera):
+3. **Infraestructura (tecnologías)** :
 
    * Adaptadores para bases de datos, APIs externas, colas, etc.
    * Implementaciones concretas de interfaces que el dominio o la aplicación necesitan.
@@ -63,7 +63,7 @@ class Pedido {
 
 ### Value Objects
 
-No tienen identidad propia, importan sus atributos. Son inmutables (si cambias algo, creas uno nuevo). Ejemplos: dinero, email, dirección, coordenadas…
+No tienen identidad propia, importan sus atributos. Son **inmutables** (si cambias algo, creas uno nuevo). Ejemplos: dinero, email, dirección, coordenadas…
 
 ```java
 // Dos Dinero(10, "EUR") son iguales, aunque estén en objetos distintos en memoria.
