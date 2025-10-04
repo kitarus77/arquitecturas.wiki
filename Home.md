@@ -3,6 +3,6 @@ Las arquitecturas de software se refieren a la estructura organizativa de un sis
 
 | Arquitectura | Descripción |
 | -------------| ------------|
-| Domain Driven Design (DDD) | Busca alinear el diseño del software con la lógica del negocio|
+| [Domain Driven Design (DDD)](https://github.com/kitarus77/arquitecturas/wiki/Domain-Driven-Design) | Busca alinear el diseño del software con la lógica del negocio|
 | Arquitectura Hexagonal (Ports and Adapters) | Se enfoca en desacoplar el núcleo del sistema de sus dependencias externas |
 | [Event Driven](https://github.com/kitarus77/arquitecturas/wiki/Event-driven) | Arquitectura de sistema reactivo a eventos |
