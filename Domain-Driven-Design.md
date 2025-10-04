@@ -8,3 +8,36 @@ Su idea central es que el dominio (la lógica de negocio) es lo más importante 
 * No empiezas por las tablas de la base de datos ni por los controladores REST.
 * Empiezas por el lenguaje y las reglas del negocio.
 
+# Diferencias con Hexagonal y MVC
+
+* MVC: organiza el código en capas técnicas (vista, controlador, modelo). Sirve para apps simples, pero a medida que crece la lógica, el “modelo” se convierte en un cajón de sastre.
+* Hexagonal (Ports & Adapters): ya es más cercano a DDD, porque separa el núcleo (dominio + aplicación) de las infraestructuras (bases de datos, APIs externas, UI…).
+
+DDD y Hexagonal se complementan:
+
+* Hexagonal define cómo separar (con puertos y adaptadores).
+* DDD define qué va dentro del dominio y cómo modelarlo.
+
+# Capas típicas en DDD
+
+Imagina una cebolla (Onion Architecture), que es muy parecida a la hexagonal:
+
+<img width="1400" height="1008" alt="image" src="https://github.com/user-attachments/assets/bb9b4db6-b5fe-4ddd-8a79-63b1bdab3a2e" />
+
+1. Dominio (el corazón):
+
+   * Entidades: objetos con identidad propia (ej: Pedido, Usuario).
+   * Value Objects: objetos que representan conceptos sin identidad (ej: Email, Dinero).
+   * Agregados: conjuntos de entidades y value objects que forman una unidad de consistencia.
+   * Servicios de dominio: lógica que no encaja en una entidad concreta.
+   * Eventos de dominio: cosas que suceden en el negocio (ej: PedidoCreado).
+
+2. Aplicación (orquestador):
+
+   * Casos de uso del negocio (ej: CrearPedidoHandler, ProcesarPagoHandler).
+   * No tiene lógica de negocio compleja, solo coordina el dominio.
+
+3. Infraestructura (afuera):
+
+   * Adaptadores para bases de datos, APIs externas, colas, etc.
+   * Implementaciones concretas de interfaces que el dominio o la aplicación necesitan.
