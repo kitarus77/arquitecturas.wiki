@@ -60,21 +60,21 @@ Lo importante y la potencia de este tipo de sistema es que todo esto sucede sin 
 
 # Detalle técnico
 ## Conceptos clave
-* **Eventos de dominio**: hechos que ocurrieron y que otros sistemas podrían necesitar conocer (`PlayerAppliedTeam`, `LineupClosed`).
+* **Eventos de dominio** : hechos que ocurrieron y que otros sistemas podrían necesitar conocer (`PlayerAppliedTeam`, `LineupClosed`).
 
-* **Comandos vs Eventos**:
+* **Comandos vs Eventos** :
 
-    * **Comando **= “haz algo” (imperativo, enviado a un micro específico).
-    * **Evento **= “algo ha ocurrido” (informativo, broadcast a quien esté interesado).
+    * **Comando** = “haz algo” (imperativo, enviado a un micro específico).
+    * **Evento** = “algo ha ocurrido” (informativo, broadcast a quien esté interesado).
 
 * **Event Sourcing** (opcional): guardar cada cambio como un evento.
-* **Pub/Sub**: patrón donde los productores publican eventos y los consumidores se suscriben sin conocer al productor.
-* **CQRS**: separar lectura y escritura, ideal cuando combinas REST con event-driven.
+* **Pub/Sub** : patrón donde los productores publican eventos y los consumidores se suscriben sin conocer al productor.
+* **CQRS** : separar lectura y escritura, ideal cuando combinas REST con event-driven.
 
 ## Patrones y buenas prácticas
-* **Idempotencia**: un evento puede llegar varias veces, los consumidores deben manejarlo sin efectos negativos.
-* **Filtrado por contexto**: un micro solo procesa los eventos que le interesan (p. ej., `teamId`).
-* **Eventos ricos en información**: enviar toda la info relevante para no hacer queries innecesarias a otro micro.
+* **Idempotencia** : un evento puede llegar varias veces, los consumidores deben manejarlo sin efectos negativos.
+* **Filtrado por contexto** : un micro solo procesa los eventos que le interesan (p. ej., `teamId`).
+* **Eventos ricos en información** : enviar toda la info relevante para no hacer queries innecesarias a otro micro.
 * **Auditoría y trazabilidad**: guarda logs o usa un “event store” para debug y reproducir flujos.
 
 ## Herramientas y tecnología
